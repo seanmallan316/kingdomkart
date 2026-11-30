@@ -1,6 +1,6 @@
 ---
 name: "video-to-mixamo-motion"
-description: "Use when Sean wants a person's moves from a phone video or photo copied onto a 3D character (Mixamo rig): victory dances, taunts, character-select poses, cutscene acting, NPC idles, sprite sheets for Kingdom Kart, Godot/Unity/Blender clips. Wraps MaxLiu22/Motion2MixamoRig (video -> skinned animated GLB)."
+description: "Use in ANY game, video, or animation project where a person's real moves (from a phone video, a clip, or one photo) should drive a 3D character: game animations (attacks, dances, idles, taunts, cutscene acting, NPCs), animated shorts, music videos, trailers, explainers, 2D sprite sheets, Godot/Unity/Unreal/Blender/Three.js clips. Wraps MaxLiu22/Motion2MixamoRig (video -> animated Mixamo-rigged GLB), free and local."
 ---
 
 # Video to Mixamo motion (Motion2MixamoRig)
@@ -16,7 +16,7 @@ Ask for whatever is missing, with these exact steps:
 2. **A Mixamo character**: mixamo.com in Chrome (tap the 3 dots -> "Desktop site" on the phone) -> sign in with a free Adobe account -> Characters -> pick one (e.g. Y Bot) -> Download -> Format "FBX Binary (.fbx)", Pose "T-pose". Any FBX with `mixamorig:` bone names works, including his own character after Mixamo's auto-rigger.
 3. **The video**: phone in landscape, held still (lean it on something), ONE person, whole body head to toe in frame the entire time, plain background, good light, 3-15 seconds. Two people in view = the run stops.
 
-Where to keep 1 and 2 so he never re-sends them: his Google Drive (a folder like `Mocap Inputs`). Fetch them each session with the Google Drive connector. **Never commit SMPL-X, MANO or raw Mixamo FBX files to GitHub** (kingdomkart is a public repo; their licences forbid redistribution). Put them in `.gitignore`d paths only.
+Where to keep 1 and 2 so he never re-sends them: his Google Drive (a folder like `Mocap Inputs`). Fetch them each session with the Google Drive connector. **Never commit SMPL-X, MANO or raw Mixamo FBX files to GitHub** (his repos may be public, and the licences forbid sharing these files). Put them in `.gitignore`d paths only.
 
 ## Step 2: setup in the cloud workspace (~3 min)
 ```bash
@@ -43,15 +43,17 @@ Planted feet are pinned by default (`--no-foot-lock` turns it off). Results: `ou
 ## Step 4: check before saying done
 Watch `videos/compare.mp4` frames (pull stills with ffmpeg) and read `diagnostics.json`. Report its one-line summary (e.g. "14 self-intersections, deepest 7.9 cm") and what it means in plain words. Fix requests go through the repo's review-notes flow (`<clip>_review.json`, schema `m2mr-review-v1`, see AGENTS.md): new run folder, never overwrite the old one. Look for: sliding feet, popped knees, hands through the body, jitter. Use verification-before-completion.
 
-## Fitting Sean's games
-- **Kingdom Kart (Wii U, 2D N64-style sprites):** use the GLB as a sprite source, not a 3D model. Import into Blender (blender-cloud skill), put his character on the rig or use the Mixamo character, render the animation with an orthographic camera on a flat bright-green background from the same views the game already uses (front, front-left, side, back-left, back: the `_f/_fl/_l/_bl/_b` set in `tools/prep_racer.py`), then key and pack the frames with that script's `key_background` and the existing `tools/prep_*.py` pipeline. Good fits: victory celebrations, podium poses, character-select idles, intro cutscenes. Sean can act the moves himself on video. Keep it Bible-faithful (e.g. David's sling throw). See kingdom-kart-wiiu.
-- **Godot 4 games (Colors of the King, Last Launch):** import the GLB directly; clips land in an AnimationPlayer. Set the scene FPS from `run.json` (`fps`). For blending and state machines, use fluid-character-motion.
-- **Dragons Beyond and creatures:** this tool tracks humans only. For dragons, use dragon-game-kit / 3d-animator. A human rider on a dragon works.
-- **Unreal:** mocap-studio (github.com/1bilstar/mocap-studio, `retarget/mixamo_to_ual.py`) converts the result to the UE-mannequin skeleton (Quaternius UAL, CC0).
-- Pairs with: 3d-animator (cleanup, QA, lip sync), image-to-3d + dream-loop-unirig (make and rig his own character first), movement-fight-animation, ffmpeg-game-media (trim the clip first).
+## Where the result goes (any project)
+- **Game engines:** Godot 4 imports the GLB directly (clips land in an AnimationPlayer; set FPS from `run.json`). Unity and Blender import the GLB as-is. Unreal: mocap-studio (github.com/1bilstar/mocap-studio, `retarget/mixamo_to_ual.py`) converts it to the UE-mannequin skeleton (Quaternius UAL, CC0). Three.js / react-three-fiber: load with GLTFLoader and play with AnimationMixer.
+- **Videos (shorts, music videos, trailers, cutscenes):** import into Blender (blender-cloud), add his character, set and lights, and render. Then edit with openmontage-video or ffmpeg-game-media. Add voices and lip sync with 3d-animator or audio2face-lipsync.
+- **2D games and sprite sheets:** render the animation from the views the game uses (for example 8 directions, or front/front-left/side/back-left/back) with an orthographic camera on flat bright green, then key and pack the frames. For Kingdom Kart, that's the `_f/_fl/_l/_bl/_b` set and `key_background` in `tools/prep_racer.py`.
+- **His own characters instead of Mixamo's:** make the model (image-to-3d, exploded-reference-3d, blender-human-bases), rig it with Mixamo's free auto-rigger or dream-loop-unirig with `mixamorig:` bone names, then use `--skeleton` to put the same moves on it in seconds.
+- **Non-human characters (dragons, animals, monsters):** this tool tracks people only. Use dragon-game-kit or 3d-animator. A human rider, pilot or driver works fine.
+- **Phones and the Wii U:** bake to fewer bones and frames for low-power targets (godot-android-cloud, html-game-apk, kingdom-kart-wiiu, dragons-beyond-pipeline).
+- Pairs with: 3d-animator (cleanup, QA), fluid-character-motion (blending, IK), movement-fight-animation (fight timing), ffmpeg-game-media (trim the clip first).
 
 ## Licences (tell Sean in one line before he ships)
-Code Apache-2.0. SMPL-X and GVHMR weights are **non-commercial** (research/education/art). A free homebrew game is fine. If a game will be **sold**, replace the motion with commercially licensed mocap or hand-keyed animation, or get an SMPL-X commercial licence. Mixamo characters are fine in shipped games but not as a raw-FBX asset pack.
+Code Apache-2.0. SMPL-X and GVHMR weights are **non-commercial** (research/education/art). Free homebrew games and non-monetized videos are fine. If a game or video will be **sold or monetized**, replace the motion with commercially licensed mocap or hand-keyed animation, or get an SMPL-X commercial licence. Mixamo characters are fine in shipped games but not as a raw-FBX asset pack.
 
 ## Deliver
-In the chat: the `compare.mp4` preview, the GLB, the diagnostics summary in plain words, and (Kingdom Kart) a contact sheet of the sprite frames. Sean approves before anything is wired into the game.
+In the chat: the `compare.mp4` preview, the GLB, the diagnostics summary in plain words, and (Kingdom Kart) a contact sheet of the frames for sprite work. Sean approves before anything goes into a game or final video.
