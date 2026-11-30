@@ -3,3 +3,8 @@ sfx_preview.wav
 *.o
 assets/music/*.wav
 __pycache__/
+
+# Mocap inputs: licence forbids redistribution (SMPL-X, MANO, raw Mixamo FBX)
+*.fbx
+SMPLX_*.npz
+MANO_*.pkl
