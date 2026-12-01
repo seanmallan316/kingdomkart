@@ -15,7 +15,7 @@ Outputs are joint positions, not a game rig. To use them in a game, retarget ont
 
 ## Hardware and accounts
 - Needs an NVIDIA GPU with CUDA 12.4 (PyTorch3D builds from source). This cloud workspace has no GPU: use Higgsfield GPU rental (`gpu_list_gpus`, `gpu_rent`, `gpu_rental_exec`; quote the price to Sean and get a yes first), or another GPU host Sean has.
-- Gated Hugging Face models: Sean's HF account must request access to `facebook/sam3` and `facebook/dinov3-vitb16-pretrain-lvd1689m` (click "Agree" on each page from his phone). Then use his HF token on the GPU box (never paste it into chat).
+- Gated Hugging Face models: DONE. Sean's HF account (Sean4812) was approved for `facebook/sam3` and `facebook/dinov3-vitb16-pretrain-lvd1689m` (confirmed 2026-12-01 by reading files through the Hugging Face connector). On the GPU box, log in with his HF token: he creates a "Read" token at huggingface.co → Settings → Access Tokens and enters it into a secure form or the GPU host's secret store, never into chat.
 - AniMer checkpoint: Google Drive folder linked in the README, placed in `AniMer/data/`.
 - Rodin API key (paid, Hyper3D) only for making a mesh; skip it by passing our own mesh with `--tpose-mesh`.
 
