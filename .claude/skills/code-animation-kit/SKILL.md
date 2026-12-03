@@ -52,12 +52,19 @@ json.dump({'bpm':float(t[0]) if hasattr(t,'__len__') else float(t),'beats':libro
 ```
 Put cuts and big hits on `beats`, small accents on `onsets`. Game music: the same beat list drives rhythm UI or pulsing menus.
 
-## Word-timed captions (WhisperX)
+## Word-timed captions
+**Default in the cloud workspace: faster-whisper** (tested 2026-12-03: 154 words with start/end times from a 39 s TikTok, CPU, under a minute):
 ```bash
-uv venv -q -p 3.11 /tmp/wx && uv pip install -q -p /tmp/wx/bin/python whisperx
-HF_HUB_DISABLE_XET=1 /tmp/wx/bin/whisperx voice.wav --model base.en --language en --compute_type int8 --device cpu --output_format json --output_dir subs
+ffmpeg -loglevel error -y -i voice.mp4 -vn -ac 1 -ar 16000 -f f32le voice.raw
+HF_HUB_DISABLE_XET=1 uv run -q --with faster-whisper python -I -c "
+import numpy as np,json,sys; from faster_whisper import WhisperModel
+a=np.fromfile(sys.argv[1],dtype=np.float32)
+s,_=WhisperModel('base.en',device='cpu',compute_type='int8').transcribe(a,word_timestamps=True)
+json.dump([{'w':x.word.strip(),'s':round(x.start,3),'e':round(x.end,3)} for g in s for x in g.words],open('words.json','w'))" voice.raw
 ```
-`subs/voice.json` has every word with start/end seconds: feed it to Remotion captions, EffectCraft text layers or an ASS subtitle file. CPU is fine for short clips. If the install is too heavy, faster-whisper with `word_timestamps=True` is the lighter fallback.
+Feed `words.json` to Remotion captions, EffectCraft text layers or an ASS subtitle file.
+
+**WhisperX** (m-bain, BSD-2) is sharper (forced alignment) and best on a GPU box or Sean's PC. In this cloud workspace it installs (`uv pip install whisperx`) but two downloads are blocked: its default English aligner comes from download.pytorch.org (use `--align_model facebook/wav2vec2-base-960h`, from Hugging Face), and it needs NLTK `punkt_tab`, which NLTK refuses to fetch through the proxy. Don't force either; use faster-whisper here.
 
 ## Done when
 The preview plays at full length with no stutter or blank frames, motion timing was checked frame by frame (contact sheet via ffmpeg), audio hits land on the beats, captions match the words, and the licence of every asset used (music, fonts, images) is noted for Sean.
