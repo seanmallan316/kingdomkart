@@ -16,6 +16,7 @@ From a TikTok by Florence (@flxrnc), "every animation is copyable now", checked 
 | A painting or still image that moves; 36 art styles; 9 explainer formats | **huashu-art-motion** (alchaincyf, MIT; docs in Chinese, `README.en.md` in English) | skill `huashu-art-motion` |
 | Hand-drawn art and doodle animation, drawing timelapses, scored films, 32 styles | **anidoodle** (alexgreensh, Apache-2.0) | plugin `anidoodle@alexgreensh-anidoodle` |
 | Brand/launch motion film from a website, with pass/fail quality gates | **motionmaxxing** (Tejashmakwana, Apache-2.0) | skill `motionmaxxing` |
+| Detailed interactive isometric figures and exploded machines for explainers, docs, store pages, game manuals (SVG + WebGL, true 3D beta, A4 PDF posters) | **anatomy** (wheresryan22, MIT) | skill `anatomy`; render to video by recording the page with Playwright + ffmpeg. Never run its `scripts/publish.mjs` (posts to a public gallery) unless Sean asks |
 | Style ideas plus full prompts and source for 15 motion-graphics looks | **mg-styles-15** (Vincentwei1021, MIT) | reference only: `git clone --depth 1 https://github.com/Vincentwei1021/mg-styles-15` and read `prompts/` and `demos/` |
 | Any Remotion video: create, captions, render, studio, maps | **Remotion skills** (remotion-dev) | skills `remotion-*` |
 | After Effects-style comps, keyframes, effects, renders, headless | **EffectCraft** (storytold, MIT/Apache-2.0) | `effectcraft-cli` + MCP server `effectcraft` |
@@ -32,7 +33,7 @@ From a TikTok by Florence (@flxrnc), "every animation is copyable now", checked 
 Games: in-engine motion (Godot, Unity, Roblox) is still built in the engine. Use these tools for trailers, cutscenes, menus on the web, store-page videos, and to work out timing/easing that you then copy into engine tweens.
 
 ## Already installed in every cloud session
-The environment setup script copies the skills `reanimate`, `huashu-art-motion`, `motionmaxxing`, `remotion-*`, installs the plugins `cinetic` and `anidoodle`, and puts `effectcraft-cli` (checksum-checked release) on PATH with its MCP server registered as `effectcraft`. If something is missing, clone the repo from the table and copy its skill folder into `~/.claude/skills/`.
+The environment setup script copies the skills `reanimate`, `anatomy`, `huashu-art-motion`, `motionmaxxing`, `remotion-*`, installs the plugins `cinetic` and `anidoodle`, and puts `effectcraft-cli` (checksum-checked release) on PATH with its MCP server registered as `effectcraft`. If something is missing, clone the repo from the table and copy its skill folder into `~/.claude/skills/`.
 
 ## First-run notes (checked 2026-12-03 in the cloud workspace)
 - **reanimate:** needs Bun (present). Its `scripts/setup.sh` runs `bun install` and fetches its own ffmpeg and Playwright Chromium (~250 MB) on first use. If its Chromium download is blocked, point Playwright at `/opt/pw-browsers/chromium`. YouTube, Loom and logged-in pages can't be recorded: use a screen recording or a TikTok fetched with link-video-analysis. Copy the motion, never another site's logos, art or text.
