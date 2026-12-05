@@ -1,0 +1,2 @@
+
+(AppRun.wrapped:4464): dbind-WARNING **: 15:39:32.505: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
