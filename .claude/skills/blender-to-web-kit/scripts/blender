@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Stand-in for the `blender` command when only the pip `bpy` module is installed (cloud, no Blender app).
+Handles the headless forms skills use:  blender -b [file.blend] [--factory-startup] [--python-exit-code N]
+[-P script.py ...] [--python-expr CODE] [-- script args].  Scripts read their own args after "--" as usual.
+GPU/EEVEE/Workbench renders need a real Blender with a GPU; use Cycles on the CPU here."""
+import os, runpy, sys
+argv = sys.argv[1:]
+rest = argv[argv.index("--"):] if "--" in argv else []
+own = argv[:argv.index("--")] if "--" in argv else argv
+if own and own[0] in ("-v", "--version"):
+    import bpy; print("Blender", bpy.app.version_string, "(bpy module)"); sys.exit(0)
+blend, jobs, code, i = None, [], 1, 0
+while i < len(own):
+    a = own[i]
+    if a in ("-P", "--python"): jobs.append(("file", own[i + 1])); i += 2; continue
+    if a == "--python-expr": jobs.append(("expr", own[i + 1])); i += 2; continue
+    if a == "--python-exit-code": code = int(own[i + 1]); i += 2; continue
+    if a.endswith(".blend"): blend = a
+    i += 1  # -b, --background, --factory-startup, -noaudio etc. need nothing
+import bpy
+if blend:
+    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend))
+print(f"Blender {bpy.app.version_string} (bpy module stand-in)", flush=True)
+sys.argv = [sys.argv[0]] + own + rest   # what bpy scripts expect: everything, "--" and the script's args at the end
+try:
+    for kind, x in jobs:
+        if kind == "file":
+            sys.path.insert(0, os.path.dirname(os.path.abspath(x)))
+            runpy.run_path(x, run_name="__main__")
+        else:
+            exec(compile(x, "<expr>", "exec"), {"__name__": "__main__"})
+except SystemExit as e:
+    sys.exit(e.code if isinstance(e.code, int) else (code if e.code else 0))
+except BaseException:
+    import traceback; traceback.print_exc(); sys.exit(code)
