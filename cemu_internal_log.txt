@@ -1,0 +1,61 @@
+[15:39:02.234] can't create cubeb audio api
+[15:39:02.234] can't create cubeb audio api
+[15:39:02.238] ------- Init Cemu 2.6 -------
+[15:39:02.238] Init Wii U memory space (base: 0x000075fabc000000)
+[15:39:02.238] mlc01 path: /home/runner/.local/share/Cemu/mlc01
+[15:39:02.238] CPU: AMD EPYC 9V45 96-Core Processor                
+[15:39:02.238] RAM: 15983MB
+[15:39:02.238] Platform: Linux
+[15:39:02.238] Used CPU extensions: SSSE3, SSE4.1, AVX, AVX2, LZCNT, MOVBE, BMI2, AES-NI, INVARIANT-TSC
+[15:39:02.240] Unable to open or create PlayStats.dat
+[15:39:02.241] IOSU_CRYPTO: No otp.bin found. Online mode cannot be used
+[15:39:02.241] IOSU_CRYPTO: No Seeprom.bin found. Online mode cannot be used
+[15:39:02.950] Mounting title 0005000012345678
+[15:39:02.950] Base: /home/runner/work/kingdomkart/kingdomkart/title [Folder]
+[15:39:02.950] Update: Not present
+[15:39:02.950] DLC: Not present
+[15:39:02.966] COS: System fonts found. Generated shareddata (26609KB)
+[15:39:02.978] Recompiler initialized
+[15:39:03.010] RPLLoader: Section 11 uncompresses to 32 bytes but sectionSize is 44
+[15:39:03.010] RPLLoader: Section 20 uncompresses to 24 bytes but sectionSize is 27
+[15:39:03.104] ------- Init Vulkan graphics backend -------
+[15:39:03.122] Vulkan instance version: 1.4
+[15:39:03.130] Using GPU: llvmpipe (LLVM 22.1.2, 256 bits)
+[15:39:03.130] Driver version: Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)
+[15:39:03.130] Vulkan: present_wait extension: unsupported
+[15:39:03.130] VulkanLimits: UBAlignment 16 nonCoherentAtomSize 64
+[15:39:03.652] Using available debug function: vkCreateDebugUtilsMessengerEXT()
+[15:39:03.652] Vulkan device memory info:
+[15:39:03.652] Heap 0 - Size 15983MB Flags 0x00000001
+[15:39:03.652] Memory 0 - HeapIndex 0 Flags 0x0000000f
+[15:39:03.652] VK_FORMAT_R4G4_UNORM_PACK8 not supported
+[15:39:05.256] ------- Loaded title -------
+[15:39:05.256] TitleId: 00050000-12345678
+[15:39:05.256] TitleVersion: v0
+[15:39:05.256] Save path:   /home/runner/.local/share/Cemu/mlc01/usr/save/00050000/12345678/user/ (not present)
+[15:39:05.256] Shader cache file: shaderCache/transferable/0005000012345678.bin
+[15:39:05.256] gameprofile path:  (not present)
+[15:39:05.256] RPX hash (updated): b219d35c
+[15:39:05.256] RPX hash (base): b219d35c
+[15:39:05.263] Loaded module 'kingdomkart' with checksum 0x163386bf
+[15:39:05.263] RPL link time: 4ms
+[15:39:05.264] HLE scan time: 2ms
+[15:39:05.264] ------- Active settings -------
+[15:39:05.264] CPU-Mode: 3
+[15:39:05.264] Load shared libraries: true
+[15:39:05.264] Use precompiled shaders: 0
+[15:39:05.264] Full sync at GX2DrawDone: true
+[15:39:05.264] Strict shader mul: true
+[15:39:05.264] Async compile: true
+[15:39:05.264] Console language: 1
+[15:39:05.355] ------- Activate graphic packs -------
+[15:39:05.355] ------- Init Audio backend -------
+[15:39:05.355] DirectSound: not supported
+[15:39:05.355] XAudio 2.8: not supported
+[15:39:05.355] XAudio 2.7: not supported
+[15:39:05.355] Cubeb: not supported
+[15:39:05.355] ------- Init Audio input backend -------
+[15:39:05.355] Cubeb: not supported
+[15:39:05.355] ------- Run title -------
+[15:39:05.572] Loading RPL: /cafeLibs/glslcompiler.rpl
+[15:39:05.650] Loaded module 'glslcompiler' with checksum 0x133d4fab
